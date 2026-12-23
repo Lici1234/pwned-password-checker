@@ -1,0 +1,9 @@
+# Lösenordslistor och utdata ska aldrig laddas upp
+*.txt
+
+# Hemligheter
+.env
+
+# Filer som Python skapar automatiskt
+__pycache__/
+.venv/
