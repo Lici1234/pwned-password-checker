@@ -3,6 +3,7 @@
 import argparse
 import getpass
 import hashlib
+import http.client
 import sys
 import urllib.error
 import urllib.request
@@ -56,7 +57,7 @@ def main():
     except urllib.error.HTTPError as error:
         print(f"FEL: API:et svarade med fel {error.code}. Försök igen om en stund.")
         return 4
-    except OSError:
+    except (OSError, http.client.HTTPException):
         print("FEL: Kunde inte nå API:et. Kontrollera internetanslutningen.")
         return 4
 
