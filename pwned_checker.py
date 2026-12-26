@@ -7,6 +7,7 @@ import http.client
 import logging
 import platform
 import sys
+import urllib.error
 import urllib.request
 
 VERSION = "0.3.0"
@@ -116,6 +117,19 @@ def main():
     except KeyboardInterrupt:
         print_error("Avbrutet av användaren.")
         return EXIT_CANCELLED
+        
+    except urllib.error.HTTPError as error:
+        if error.code == 429:
+            print_error(
+                "API:et är upptaget just nu (för många anrop). "
+                "Försök igen om en stund."
+            )
+        else:
+            print_error(
+                f"API:et svarade med ett fel (HTTP {error.code}). "
+                "Försök igen senare."
+            )
+        return EXIT_NETWORK
     except (OSError, http.client.HTTPException) as error:
         logging.debug("Teknisk orsak: %s", error)
         print_error("Kunde inte nå API:et. Kontrollera internetanslutningen.")
