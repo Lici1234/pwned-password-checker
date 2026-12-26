@@ -68,7 +68,7 @@ python pwned_checker.py --verbose
 | --- | --- |
 | `-h`, `--help` | Visar hjälptext |
 | `--version` | Visar version |
-| `-v`, `--verbose` | Visar vad skriptet gör steg för steg |
+| `-v`, `--verbose` | Visar vilka fem tecken som skickas till API:et |
 
 ## Slutkoder
 
