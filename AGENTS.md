@@ -12,9 +12,6 @@ Have I Been Pwned (Pwned Passwords API) med k-anonymitet.
 | Fil | Innehåll |
 | --- | --- |
 | `pwned_checker.py` | Hela skriptet |
-| `test_pwned_checker.py` | Enhetstester |
-| `semgrep-rules.yml` | Projektets egna säkerhetsregler |
-| `.github/workflows/security.yml` | Automatiska kontroller vid pull request |
 | `.github/skills/` | Agent Skills |
 | `README.md` | Dokumentation för användare |
 | `VISION.md` | Långsiktig målbild |
@@ -22,8 +19,7 @@ Have I Been Pwned (Pwned Passwords API) med k-anonymitet.
 ## Kommandon
 
 - Kör skriptet: `python pwned_checker.py`
-- Kör testerna: `python -m unittest -v`
-- Säkerhetskontroll: `python -m bandit -r .`
+- Visa hjälpen: `python pwned_checker.py --help`
 
 ## Kodstandard
 
