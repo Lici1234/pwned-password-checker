@@ -46,6 +46,6 @@ Have I Been Pwned (Pwned Passwords API) med k-anonymitet.
 
 - Ett issue, en branch och en pull request per ändring.
 - Commits följer Conventional Commits på svenska, till exempel `feat: lägg till flagga`.
-- AI-hjälp märks med `Assisted-by: <verktyg> (<modell>)` i commiten och
-  etiketten `ai-assisted` på pull requesten.
+- AI-hjälp beskrivs i varje pull request under AI-användning, och pull
+  requesten får etiketten `ai-assisted`.
 - Om en skill säger emot den här filen gäller AGENTS.md.
