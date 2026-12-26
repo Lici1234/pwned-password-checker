@@ -113,6 +113,9 @@ def main():
 
     try:
         count = check_password(password)
+    except KeyboardInterrupt:
+        print_error("Avbrutet av användaren.")
+        return EXIT_CANCELLED
     except (OSError, http.client.HTTPException) as error:
         logging.debug("Teknisk orsak: %s", error)
         print_error("Kunde inte nå API:et. Kontrollera internetanslutningen.")
