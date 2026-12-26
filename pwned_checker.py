@@ -9,6 +9,9 @@ VERSION = "0.1.0"
 API_URL = "https://api.pwnedpasswords.com/range/"
 TIMEOUT_SECONDS = 10
 
+EXIT_SAFE = 0
+EXIT_PWNED = 1
+
 
 def hash_password(password):
     digest = hashlib.sha1(password.encode("utf-8")).hexdigest().upper()
@@ -39,11 +42,22 @@ def check_password(password):
     return count_leaks(suffix, fetch_range(prefix))
 
 
+def show_result(label, count):
+    if count > 0:
+        print(f"[LÄCKT] {label} finns {count} gånger i kända dataläckor.")
+    else:
+        print(f"[OK] {label} hittades inte i kända dataläckor.")
+
+
 def main():
     password = getpass.getpass("Skriv lösenordet (det syns inte): ")
     count = check_password(password)
-    print(f"Antal träffar: {count}")
-    return 0
+    show_result("Lösenordet", count)
+    if count > 0:
+        print("Byt lösenordet överallt där du använder det.")
+        return EXIT_PWNED
+    print("Obs: det bevisar inte att lösenordet är starkt.")
+    return EXIT_SAFE
 
 
 if __name__ == "__main__":
