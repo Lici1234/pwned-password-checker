@@ -1,21 +1,104 @@
 # Pwned Password Checker
 
-Kontrollerar om ett lösenord finns i kända dataläckor utan att lösenordet
+Kontrollerar om ett lösenord finns i kända dataläckor, utan att lösenordet
 lämnar datorn.
+
+![Skärmdump av skriptet](skarmdump.png)
+
+## Syfte och mål
+
+Läckta lösenord används i attacker där angripare testar samma lösenord på många
+tjänster. Skriptet automatiserar kontrollen mot Have I Been Pwned, så att
+läckta lösenord kan bytas i tid.
+
+## Så fungerar det
+
+```mermaid
+flowchart TD
+    A[Start] --> B[Läs flaggor]
+    B --> C{Rätt miljö?}
+    C -- Nej --> X3[Felmeddelande, slutkod 3]
+    C -- Ja --> F[Fråga efter lösenord, dold inmatning]
+    F --> G{Finns indata?}
+    G -- Nej --> X2[Felmeddelande, slutkod 2]
+    G -- Ja --> H[Räkna ut SHA-1 lokalt]
+    H --> I[Skicka 5 första tecknen till API:et]
+    I --> J{Fick vi svar?}
+    J -- Nej --> X4[Felmeddelande, slutkod 4]
+    J -- Ja --> K[Jämför resterande 35 tecken lokalt]
+    K --> L{Träff?}
+    L -- Ja --> X1[LÄCKT, slutkod 1]
+    L -- Nej --> X0[OK, slutkod 0]
+```
+
+Metoden kallas k-anonymitet: API:et får bara fem av hashens 40 tecken och svarar
+med alla hashar som börjar så. Själva jämförelsen sker på din dator.
 
 ## Systemkrav
 
+- Windows, Linux eller macOS
 - Python 3.10 eller nyare
 - Internetanslutning
-- Testat på Windows 11
+- Inga extra paket
 
-## Installation och användning
+## Installation
 
 ```
 git clone https://github.com/Lici1234/pwned-password-checker.git
 cd pwned-password-checker
+```
+
+## Användning
+
+Kontrollera ett lösenord (det syns inte när du skriver):
+
+```
 python pwned_checker.py
 ```
 
-Skriv ett påhittat testlösenord och tryck Enter. Det syns inte när du skriver.
-Skriptet svarar LÄCKT eller OK.
+Se vad som skickas till API:et:
+
+```
+python pwned_checker.py --verbose
+```
+
+## Flaggor
+
+| Flagga | Vad den gör |
+| --- | --- |
+| `-h`, `--help` | Visar hjälptext |
+| `--version` | Visar version |
+| `-v`, `--verbose` | Visar vad skriptet gör steg för steg |
+
+## Slutkoder
+
+| Kod | Betydelse |
+| --- | --- |
+| 0 | Lösenordet hittades inte i läckor |
+| 1 | Lösenordet är läckt |
+| 2 | Fel eller saknad indata |
+| 3 | Fel miljö |
+| 4 | Nätverksfel |
+| 130 | Avbrutet av användaren |
+
+## Säkerhet och integritet
+
+- Lösenord skrivs aldrig ut, loggas eller sparas.
+- Använd bara påhittade lösenord när du testar.
+- Att ett lösenord inte hittas betyder inte att det är starkt.
+
+## Tester
+
+Skriptet är testat för hand med läckt och oläckt lösenord, tom indata, Ctrl+C,
+avstängt wifi och inmatning via pipe. Testerna finns beskrivna i varje pull
+request.
+
+## AI-användning
+
+Claude har tagit fram kodförslag och förklaringar. GitHub Copilot har granskat
+ändringar med projektets skills. Alla ändringar är testade, granskade och
+mergade av mig.
+
+## Källa
+
+Data kommer från [Have I Been Pwned](https://haveibeenpwned.com/Passwords).
