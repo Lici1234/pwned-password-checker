@@ -3,16 +3,38 @@
 import argparse
 import getpass
 import hashlib
+import http.client
 import logging
+import platform
 import sys
 import urllib.request
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 API_URL = "https://api.pwnedpasswords.com/range/"
 TIMEOUT_SECONDS = 10
+MIN_PYTHON = (3, 10)
+SUPPORTED_SYSTEMS = ("Windows", "Linux", "Darwin")
 
 EXIT_SAFE = 0
 EXIT_PWNED = 1
+EXIT_USAGE = 2
+EXIT_ENVIRONMENT = 3
+EXIT_NETWORK = 4
+EXIT_CANCELLED = 130
+
+
+def print_error(message):
+    print(f"FEL: {message}", file=sys.stderr)
+
+
+def find_environment_problem():
+    if sys.version_info < MIN_PYTHON:
+        return "Python 3.10 eller nyare krävs."
+    if platform.system() not in SUPPORTED_SYSTEMS:
+        return f"Operativsystemet stöds inte: {platform.system()}"
+    if not sys.stdin.isatty():
+        return "Skriptet måste köras i en interaktiv terminal."
+    return None
 
 
 def hash_password(password):
@@ -58,7 +80,8 @@ def parse_arguments():
     parser = argparse.ArgumentParser(
         prog="pwned_checker.py",
         description="Kontrollera om lösenord finns i kända dataläckor.",
-        epilog="Slutkoder: 0 = inte läckt, 1 = läckt, 2 = fel indata.",
+        epilog="Slutkoder: 0 = inte läckt, 1 = läckt, 2 = fel indata, "
+        "3 = fel miljö, 4 = nätverksfel, 130 = avbrutet.",
     )
     parser.add_argument(
         "--version", action="version", version=f"%(prog)s {VERSION}"
@@ -74,8 +97,27 @@ def main():
     level = logging.DEBUG if args.verbose else logging.WARNING
     logging.basicConfig(level=level, format="%(levelname)s: %(message)s")
 
-    password = getpass.getpass("Skriv lösenordet (det syns inte): ")
-    count = check_password(password)
+    problem = find_environment_problem()
+    if problem:
+        print_error(problem)
+        return EXIT_ENVIRONMENT
+
+    try:
+        password = getpass.getpass("Skriv lösenordet (det syns inte): ")
+    except (KeyboardInterrupt, EOFError):
+        print_error("Avbrutet av användaren.")
+        return EXIT_CANCELLED
+    if not password:
+        print_error("Du skrev inget lösenord.")
+        return EXIT_USAGE
+
+    try:
+        count = check_password(password)
+    except (OSError, http.client.HTTPException) as error:
+        logging.debug("Teknisk orsak: %s", error)
+        print_error("Kunde inte nå API:et. Kontrollera internetanslutningen.")
+        return EXIT_NETWORK
+
     show_result("Lösenordet", count)
     if count > 0:
         print("Byt lösenordet överallt där du använder det.")
