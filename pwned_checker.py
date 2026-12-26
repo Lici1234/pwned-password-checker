@@ -17,7 +17,7 @@ def hash_password(password):
 
 
 def fetch_range(prefix):
-    headers = {"User-Agent": "pwned-password-checker"}
+    headers = {"User-Agent": "pwned-password-checker", "Add-Padding": "true"}
     request = urllib.request.Request(API_URL + prefix, headers=headers)
     with urllib.request.urlopen(request, timeout=10) as response:
         return response.read().decode("utf-8")
