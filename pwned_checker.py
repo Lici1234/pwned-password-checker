@@ -1,11 +1,13 @@
 """Kontrollerar om lösenord finns i kända dataläckor via Have I Been Pwned."""
 
+import argparse
 import getpass
 import hashlib
+import logging
 import sys
 import urllib.request
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 API_URL = "https://api.pwnedpasswords.com/range/"
 TIMEOUT_SECONDS = 10
 
@@ -39,7 +41,10 @@ def count_leaks(suffix, response_text):
 
 def check_password(password):
     prefix, suffix = hash_password(password)
-    return count_leaks(suffix, fetch_range(prefix))
+    logging.debug("Skickar bara hashprefixet %s till API:et", prefix)
+    response_text = fetch_range(prefix)
+    logging.debug("Fick %d rader i svar", len(response_text.splitlines()))
+    return count_leaks(suffix, response_text)
 
 
 def show_result(label, count):
@@ -49,7 +54,26 @@ def show_result(label, count):
         print(f"[OK] {label} hittades inte i kända dataläckor.")
 
 
+def parse_arguments():
+    parser = argparse.ArgumentParser(
+        prog="pwned_checker.py",
+        description="Kontrollera om lösenord finns i kända dataläckor.",
+        epilog="Slutkoder: 0 = inte läckt, 1 = läckt, 2 = fel indata.",
+    )
+    parser.add_argument(
+        "--version", action="version", version=f"%(prog)s {VERSION}"
+    )
+    parser.add_argument(
+        "-v", "--verbose", action="store_true", help="visa vad skriptet gör"
+    )
+    return parser.parse_args()
+
+
 def main():
+    args = parse_arguments()
+    level = logging.DEBUG if args.verbose else logging.WARNING
+    logging.basicConfig(level=level, format="%(levelname)s: %(message)s")
+
     password = getpass.getpass("Skriv lösenordet (det syns inte): ")
     count = check_password(password)
     show_result("Lösenordet", count)
