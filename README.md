@@ -69,6 +69,7 @@ python pwned_checker.py --verbose
 | `-h`, `--help` | Visar hjälptext |
 | `--version` | Visar version |
 | `-v`, `--verbose` | Visar vilka fem tecken som skickas till API:et |
+| `-q`, `--quiet` | Döljer rådet efter resultatet. Felmeddelanden visas fortfarande. |
 
 ## Slutkoder
 
@@ -95,9 +96,9 @@ request.
 
 ## AI-användning
 
-Claude har tagit fram kodförslag och förklaringar. GitHub Copilot har granskat
-ändringar med projektets skills. Alla ändringar är testade, granskade och
-mergade av mig.
+Claude har tagit fram kodförslag med förklaringar som jag tagit hjälp av/fått vägledning med när jag skapat min kod. GitHub Copilot har granskat
+ändringar med projektets skills och byggde flaggan --quiet som agent. Alla ändringar/förslag är testade, granskade och
+mergade av mig. 
 
 ## Källa
 
