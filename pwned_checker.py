@@ -36,6 +36,7 @@ def main():
     parser = argparse.ArgumentParser(description="Kontrollera om ett lösenord har läckt.")
     parser.add_argument("--version", action="version", version=VERSION)
     parser.add_argument("-v", "--verbose", action="store_true", help="visa vad som skickas")
+    parser.add_argument("-q", "--quiet", action="store_true", help="dölj rådet efter resultatet")
     args = parser.parse_args()
 
     if sys.version_info < (3, 10) or not sys.stdin.isatty():
@@ -63,10 +64,12 @@ def main():
 
     if count > 0:
         print(f"[LÄCKT] Lösenordet finns {count} gånger i kända dataläckor.")
-        print("Byt lösenordet överallt där du använder det.")
+        if not args.quiet:
+            print("Byt lösenordet överallt där du använder det.")
         return 1
     print("[OK] Lösenordet hittades inte i kända dataläckor.")
-    print("Obs: det bevisar inte att lösenordet är starkt.")
+    if not args.quiet:
+        print("Obs: det bevisar inte att lösenordet är starkt.")
     return 0
 
 
