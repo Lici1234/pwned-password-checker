@@ -8,7 +8,7 @@ import sys
 import urllib.error
 import urllib.request
 
-VERSION = "0.4.0"
+VERSION = "0.4.1"
 API_URL = "https://api.pwnedpasswords.com/range/"
 
 
@@ -39,8 +39,11 @@ def main():
     parser.add_argument("-q", "--quiet", action="store_true", help="dölj rådet efter resultatet")
     args = parser.parse_args()
 
-    if sys.version_info < (3, 10) or not sys.stdin.isatty():
-        print("FEL: Du behöver Python 3.10 eller nyare och en vanlig terminal.")
+    if sys.version_info < (3, 10):
+        print("FEL: Du behöver Python 3.10 eller nyare.")
+        return 3
+    if not sys.stdin.isatty():
+        print("FEL: Kör skriptet i en vanlig terminal. Lösenordet kan inte skickas in via pipe.")
         return 3
 
     try:
