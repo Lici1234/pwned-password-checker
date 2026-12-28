@@ -13,6 +13,7 @@ Have I Been Pwned (Pwned Passwords API) med k-anonymitet.
 | --- | --- |
 | `pwned_checker.py` | Hela skriptet |
 | `.github/skills/` | Agent Skills |
+| `.github/workflows/` | Automatiska säkerhetskontroller |
 | `README.md` | Dokumentation för användare |
 | `VISION.md` | Långsiktig målbild |
 

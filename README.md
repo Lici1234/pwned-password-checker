@@ -95,6 +95,24 @@ Skriptet är testat för hand med läckt och oläckt lösenord, tom indata, Ctrl
 avstängt wifi och inmatning via pipe. Testerna finns beskrivna i varje pull
 request.
 
+## Automatiska säkerhetskontroller
+
+Tre kontroller körs med GitHub Actions vid varje pull request mot main och
+efter varje merge:
+
+| Kontroll | Vad den letar efter |
+| --- | --- |
+| Bandit | Vanliga säkerhetsbrister i Python-kod |
+| Semgrep | Riskabla mönster i koden |
+| Gitleaks | Lösenord och nycklar i Git-historiken |
+
+Bandit och Semgrep varnade för SHA-1 och internetanropet i scriptet. Båda är
+granskade falska larm: Have I Been Pwned kräver SHA-1 för sökningen, och
+adressen är fast och använder https. Raderna är markerade med `nosec` och
+`nosemgrep` eller `usedforsecurity=False`.
+
+Kontrollerna finns i `.github/workflows/security.yml`.
+
 ## AI-användning
 
 Claude har tagit fram kodförslag med förklaringar som jag tagit hjälp av/fått vägledning med när jag skapat min kod. GitHub Copilot har granskat
