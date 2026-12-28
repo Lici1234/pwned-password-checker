@@ -40,7 +40,7 @@ med alla hashar som börjar så. Själva jämförelsen sker på din dator.
 - En vanlig terminal (lösenordet kan inte skickas in via pipe)
 - Internetanslutning
 
-Testat på Windows 11. Bör även fungera på Linux och macOS, eftersom skriptet bara använder Pythons standardbibliotek.
+Testat på Windows 11 och Linux. Bör även fungera på macOS, eftersom skriptet bara använder Pythons standardbibliotek.
 
 ## Installation
 
