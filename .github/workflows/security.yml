@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
-      - run: pip install bandit
+      - run: pip install bandit==1.9.4
       - run: bandit -r .
 
   # 2. Letar efter riskabla mönster med Semgreps regler för Python
@@ -33,7 +33,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
-      - run: pip install semgrep
+      - run: pip install semgrep==1.190.0
       - run: semgrep scan --config p/python --error --metrics=off .
 
   # 3. Letar efter lösenord och API-nycklar i hela Git-historiken
@@ -44,9 +44,11 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+      # Kontrollsumman stoppar körningen om filen inte är den vi väntar oss
       - name: Ladda ner Gitleaks
         run: |
-          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o /tmp/gitleaks.tar.gz
+          curl -sSfL --max-time 60 https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o /tmp/gitleaks.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  /tmp/gitleaks.tar.gz" | sha256sum -c
           tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
       - name: Leta efter hemligheter
         run: /tmp/gitleaks git --redact --verbose .
