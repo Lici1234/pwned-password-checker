@@ -43,7 +43,7 @@ def main():
         print("FEL: Du behöver Python 3.10 eller nyare.")
         return 3
     if not sys.stdin.isatty():
-        print("FEL: Kör skriptet i en vanlig terminal. Lösenordet kan inte skickas in via pipe.")
+        print("FEL: Skriv lösenordet för hand i terminalen. Det kan inte skickas in via pipe.")
         return 3
 
     try:
