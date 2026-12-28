@@ -1,0 +1,52 @@
+name: Security
+
+# Körs vid varje pull request mot main, och när något har mergats
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# Kontrollerna får bara läsa koden, inte ändra något
+permissions:
+  contents: read
+
+jobs:
+  # 1. Letar efter vanliga säkerhetsbrister i Python-kod
+  bandit:
+    name: Bandit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install bandit
+      - run: bandit -r .
+
+  # 2. Letar efter riskabla mönster med Semgreps regler för Python
+  semgrep:
+    name: Semgrep
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install semgrep
+      - run: semgrep scan --config p/python --error --metrics=off .
+
+  # 3. Letar efter lösenord och API-nycklar i hela Git-historiken
+  gitleaks:
+    name: Gitleaks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Ladda ner Gitleaks
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o /tmp/gitleaks.tar.gz
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+      - name: Leta efter hemligheter
+        run: /tmp/gitleaks git --redact --verbose .
