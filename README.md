@@ -36,10 +36,13 @@ med alla hashar som börjar så. Själva jämförelsen sker på din dator.
 
 ## Systemkrav
 
-- Windows, Linux eller macOS
+## Systemkrav
+
 - Python 3.10 eller nyare
+- En vanlig terminal (lösenordet kan inte skickas in via pipe)
 - Internetanslutning
-- Inga extra paket
+
+Testat på Windows 11. Bör även fungera på Linux och macOS, eftersom skriptet bara använder Pythons standardbibliotek.
 
 ## Installation
 
