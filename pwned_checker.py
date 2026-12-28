@@ -13,14 +13,14 @@ API_URL = "https://api.pwnedpasswords.com/range/"
 
 
 def hash_password(password):
-    digest = hashlib.sha1(password.encode("utf-8")).hexdigest().upper()
+    digest = hashlib.sha1(password.encode("utf-8"), usedforsecurity=False).hexdigest().upper()  # nosemgrep
     return digest[:5], digest[5:]
 
 
 def fetch_range(prefix):
     headers = {"User-Agent": "pwned-password-checker", "Add-Padding": "true"}
     request = urllib.request.Request(API_URL + prefix, headers=headers)
-    with urllib.request.urlopen(request, timeout=10) as response:
+    with urllib.request.urlopen(request, timeout=10) as response:  # nosec B310 nosemgrep
         return response.read().decode("utf-8")
 
 
