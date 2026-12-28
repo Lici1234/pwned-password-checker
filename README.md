@@ -36,8 +36,6 @@ med alla hashar som börjar så. Själva jämförelsen sker på din dator.
 
 ## Systemkrav
 
-## Systemkrav
-
 - Python 3.10 eller nyare
 - En vanlig terminal (lösenordet kan inte skickas in via pipe)
 - Internetanslutning
