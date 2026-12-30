@@ -116,7 +116,7 @@ Kontrollerna finns i `.github/workflows/security.yml`.
 ## AI-användning
 
 Claude har tagit fram kodförslag med förklaringar som jag tagit hjälp av/fått vägledning med när jag skapat min kod. GitHub Copilot har granskat
-ändringar med projektets skills och byggde flaggan --quiet som agent. Alla ändringar/förslag är testade, granskade och
+ändringar med projektets skills och byggde flaggan --quiet som agent. Så det har varit en blandning av hjälp från Claude med tips på kod samt allmänna frågor och funderingar jag haft, men även kodförslag samt granskning av min agent. Alla ändringar/förslag är testade, granskade och
 mergade av mig. 
 
 ### Såhär har och arbetar min AI-agent
