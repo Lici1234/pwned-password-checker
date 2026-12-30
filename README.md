@@ -119,6 +119,29 @@ Claude har tagit fram kodförslag med förklaringar som jag tagit hjälp av/fåt
 ändringar med projektets skills och byggde flaggan --quiet som agent. Alla ändringar/förslag är testade, granskade och
 mergade av mig. 
 
+### Såhär har och arbetar min AI-agent
+
+Agenten är GitHub Copilot i agentläge i VS Code. Den kan läsa filer, ändra kod
+och köra kommandon, men frågar innan den ändrar något.
+
+| Del | Vad den gör |
+| --- | --- |
+| [`AGENTS.md`](AGENTS.md) | Regler och projektkarta som agenten följer |
+| [`security-review`](.github/skills/security-review/SKILL.md) | Checklista som letar efter säkerhetsbrister i en ändring |
+| [`pr-verification`](.github/skills/pr-verification/SKILL.md) | Checklista som jämför ändringen med kraven i issuet |
+
+Båda skills börjar med att läsa `AGENTS.md`. Om de säger olika gäller
+`AGENTS.md`.
+
+Så användes agenten:
+
+- Den byggde flaggan `--quiet` från issue #15, i pull request #16.
+- `security-review` upptäckte att skyddet Add-Padding hade försvunnit i pull
+  request #14. Det lades tillbaka före merge.
+
+Agenten får aldrig pusha till main eller merga. Jag granskar, testar och mergar
+själv.
+
 ## Källa
 
 Data kommer från [Have I Been Pwned](https://haveibeenpwned.com/Passwords).
